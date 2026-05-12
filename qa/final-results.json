@@ -1,0 +1,30 @@
+[
+  {
+    "name": "desktop",
+    "metrics": {
+      "w": 1440,
+      "h": 6951,
+      "xOverflow": false,
+      "broken": 0,
+      "text": "HOME\nABOUT US\nSERVICES\nMAID BIODATA\nBLOG\nCONTACT US\nFAQ\nEN\n#Best Maid Agency in Malaysia\nQUALITY CAR"
+    },
+    "external": [],
+    "failed": [],
+    "errors": [],
+    "menu": null
+  },
+  {
+    "name": "mobile",
+    "metrics": {
+      "w": 390,
+      "h": 7275,
+      "xOverflow": false,
+      "broken": 0,
+      "text": "#Best Maid Agency in Malaysia\nQUALITY CARE BY TRAINED HELPERS\nIn 2009, Hatiwaja Employment Agency be"
+    },
+    "external": [],
+    "failed": [],
+    "errors": [],
+    "menu": true
+  }
+]

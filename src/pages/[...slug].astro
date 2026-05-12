@@ -1,0 +1,163 @@
+---
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { applySeoToHtml, headingsForPath, withSeo } from '../seo-metadata.mjs';
+import { referenceByPath, routeMap, sitemapPaths, siteOrigin } from '../site-routes.mjs';
+
+export function getStaticPaths() {
+  const localSourcePages = new Set([
+    '/',
+    '/zh',
+    '/full-time-maid-agency-kl',
+    '/full-time-maid-agency-pj-selangor',
+    '/full-time-maid-agency-klang-selangor',
+    '/infant-care',
+    '/indonesian-maid',
+    '/blog',
+    '/full-time-maid-agency-selangor',
+    '/full-time-maid-agency-puchong-selangor',
+    '/how-to-find-a-trustworthy-maid-agency-for-reliable-full-time-maid-service-in-malaysia',
+    '/maid-biodata',
+    '/ipoh',
+    '/elderly-and-home-caregiver',
+    '/cheras',
+    '/contact-us',
+    '/risks-of-hiring-illegal-helper-copy',
+    '/why-many-maids-struggle-with-elderly-care-how-the-best-maid-agency-for-elderly-care-can-make-a-difference',
+    '/services',
+    '/faq',
+    '/about-us',
+    '/full-employment-service',
+    '/direct-hire-service',
+  ]);
+
+  return sitemapPaths
+    .filter((pagePath) => !localSourcePages.has(pagePath))
+    .map((pagePath) => ({
+      params: { slug: pagePath.replace(/^\//, '') },
+      props: {
+        pagePath,
+        referenceSlug: referenceByPath[pagePath],
+      },
+    }));
+}
+
+const { pagePath, referenceSlug } = Astro.props;
+const baseDir = path.join(process.cwd(), 'public', 'reference', referenceSlug);
+const liveChinesePath = path.join(
+  process.cwd(),
+  'public',
+  'reference',
+  'live-zh',
+  pagePath.replace(/^\//, '').replaceAll('/', '__'),
+  'index.html',
+);
+const hasLiveChineseCapture = pagePath.startsWith('/zh/') && !!(await fs.stat(liveChinesePath).catch(() => null));
+const shouldRenderDirectChinesePage = pagePath.startsWith('/zh/') && referenceSlug === 'zh';
+const directHtml = shouldRenderDirectChinesePage
+  ? applySeoToHtml(await fs.readFile(hasLiveChineseCapture ? liveChinesePath : path.join(baseDir, 'index.html'), 'utf8'), pagePath)
+  : null;
+const head = withSeo(JSON.parse(await fs.readFile(path.join(baseDir, 'head.json'), 'utf8')), pagePath);
+const headings = headingsForPath(pagePath);
+const sourceUrl = `${siteOrigin}${pagePath}`;
+const framePath = `/reference/${referenceSlug}/index.html`;
+const routeMapJson = JSON.stringify(routeMap, null, 2);
+---
+
+{directHtml ? <Fragment set:html={directHtml} /> : (
+<html>
+  <head>
+    <title>{head.title}</title>
+    {head.metas?.map((meta) => <meta {...meta} />)}
+    {head.links?.map((link) => <link {...link} />)}
+    <style>
+      html, body {
+        margin: 0;
+        height: 100%;
+      }
+
+      iframe {
+        width: 100%;
+        height: 100vh;
+        border: 0;
+        display: block;
+      }
+
+      .seo-headings {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    {headings && (
+      <main class="seo-headings" aria-label="Page summary">
+        <h1>{headings.h1}</h1>
+        <h2>{headings.h2}</h2>
+        <h3>{headings.h3}</h3>
+      </main>
+    )}
+    <iframe id="page-frame" src={framePath}></iframe>
+    <script is:inline define:vars={{ sourceUrl, routeMapJson }}>
+      const iframe = document.getElementById('page-frame');
+      const routeMapValue = JSON.parse(routeMapJson);
+
+      const normalizeTarget = (href) => {
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return null;
+        try {
+          const resolvedUrl = new URL(href, sourceUrl);
+          const pathname = resolvedUrl.pathname.replace(/\/+$/, '') || '/';
+          return resolvedUrl.origin + (pathname === '/' ? '' : pathname);
+        } catch {
+          return null;
+        }
+      };
+
+      const localRouteForHref = (href) => {
+        const normalizedTarget = normalizeTarget(href);
+        if (!normalizedTarget) return null;
+        return routeMapValue[normalizedTarget] || null;
+      };
+
+      const rewriteLinks = (root) => {
+        root.querySelectorAll?.('a[href]').forEach((link) => {
+          const localRoute = localRouteForHref(link.getAttribute('href'));
+          if (!localRoute) return;
+          link.setAttribute('href', localRoute);
+          link.setAttribute('target', '_top');
+        });
+      };
+
+      iframe?.addEventListener('load', () => {
+        const iframeWindow = iframe.contentWindow;
+        const iframeDocument = iframe.contentDocument;
+        if (!iframeWindow || !iframeDocument) return;
+        rewriteLinks(iframeDocument);
+        const observer = new iframeWindow.MutationObserver((mutations) => {
+          for (const mutation of mutations) {
+            mutation.addedNodes.forEach((node) => {
+              if (node.nodeType === iframeWindow.Node.ELEMENT_NODE) rewriteLinks(node);
+            });
+          }
+        });
+        if (iframeDocument.documentElement) observer.observe(iframeDocument.documentElement, { childList: true, subtree: true });
+        iframeDocument.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]');
+          if (!link) return;
+          const localRoute = localRouteForHref(link.getAttribute('href'));
+          if (!localRoute) return;
+          event.preventDefault();
+          window.location.assign(localRoute);
+        });
+      });
+    </script>
+  </body>
+</html>
+)}

@@ -1,0 +1,10 @@
+---
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { applySeoToHtml } from '../seo-metadata.mjs';
+
+const baseDir = path.join(process.cwd(), 'public', 'reference', 'live-zh', 'zh');
+const html = applySeoToHtml(await fs.readFile(path.join(baseDir, 'index.html'), 'utf8'), '/zh');
+---
+
+<Fragment set:html={html} />

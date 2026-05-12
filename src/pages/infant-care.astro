@@ -1,0 +1,181 @@
+---
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { headingsForPath } from '../seo-metadata.mjs';
+
+const baseDir = path.join(process.cwd(), 'public', 'reference', "infant-care");
+const head = JSON.parse(await fs.readFile(path.join(baseDir, 'head.json'), 'utf8'));
+const headings = headingsForPath('/infant-care');
+const sourceUrl = "https://agensipekerjaanhatiwaja.com/infant-care";
+const routeMap = {
+  "https://agensipekerjaanhatiwaja.com/": "/",
+  "https://agensipekerjaanhatiwaja.com/about-us": "/about-us",
+  "https://agensipekerjaanhatiwaja.com/services": "/services",
+  "https://agensipekerjaanhatiwaja.com/direct-hire-service": "/direct-hire-service",
+  "https://agensipekerjaanhatiwaja.com/full-employment-service": "/full-employment-service",
+  "https://agensipekerjaanhatiwaja.com/elderly-and-home-caregiver": "/elderly-and-home-caregiver",
+  "https://agensipekerjaanhatiwaja.com/infant-care": "/infant-care",
+  "https://agensipekerjaanhatiwaja.com/maid-biodata": "/maid-biodata",
+  "https://agensipekerjaanhatiwaja.com/indonesian-maid": "/indonesian-maid",
+  "https://agensipekerjaanhatiwaja.com/blog": "/blog",
+  "https://agensipekerjaanhatiwaja.com/contact-us": "/contact-us",
+  "https://agensipekerjaanhatiwaja.com/ipoh": "/ipoh",
+  "https://agensipekerjaanhatiwaja.com/cheras": "/cheras",
+  "https://agensipekerjaanhatiwaja.com/full-time-maid-agency-kl": "/full-time-maid-agency-kl",
+  "https://agensipekerjaanhatiwaja.com/full-time-maid-agency-selangor": "/full-time-maid-agency-selangor",
+  "https://agensipekerjaanhatiwaja.com/full-time-maid-agency-klang-selangor": "/full-time-maid-agency-klang-selangor",
+  "https://agensipekerjaanhatiwaja.com/full-time-maid-agency-pj-selangor": "/full-time-maid-agency-pj-selangor",
+  "https://agensipekerjaanhatiwaja.com/full-time-maid-agency-puchong-selangor": "/full-time-maid-agency-puchong-selangor",
+  "https://agensipekerjaanhatiwaja.com/faq": "/faq",
+  "https://agensipekerjaanhatiwaja.com/zh": "/zh",
+  "https://agensipekerjaanhatiwaja.com/guide": "/guide",
+  "https://agensipekerjaanhatiwaja.com/why-many-maids-struggle-with-elderly-care-how-the-best-maid-agency-for-elderly-care-can-make-a-difference": "/why-many-maids-struggle-with-elderly-care-how-the-best-maid-agency-for-elderly-care-can-make-a-difference",
+  "https://agensipekerjaanhatiwaja.com/how-to-find-a-trustworthy-maid-agency-for-reliable-full-time-maid-service-in-malaysia": "/how-to-find-a-trustworthy-maid-agency-for-reliable-full-time-maid-service-in-malaysia",
+  "https://agensipekerjaanhatiwaja.com/risks-of-hiring-illegal-helper-copy": "/risks-of-hiring-illegal-helper-copy",
+  "https://agensipekerjaanhatiwaja.com/how-to-choose-the-right-maid": "/how-to-choose-the-right-maid",
+  "https://agensipekerjaanhatiwaja.com/5-steps-to-begin-your-maid-first-day": "/5-steps-to-begin-your-maid-first-day",
+  "https://agensipekerjaanhatiwaja.com/how-to-apply-check-out-memo1": "/how-to-apply-check-out-memo1",
+  "https://agensipekerjaanhatiwaja.com/zh/about-us1": "/zh/about-us1",
+  "https://agensipekerjaanhatiwaja.com/zh/our-services": "/zh/our-services",
+  "https://agensipekerjaanhatiwaja.com/zh/maid-biodata1": "/zh/maid-biodata1",
+  "https://agensipekerjaanhatiwaja.com/zh/blog": "/zh/blog",
+  "https://agensipekerjaanhatiwaja.com/zh/contact-us1": "/zh/contact-us1",
+  "https://agensipekerjaanhatiwaja.com/zh/faq1": "/zh/faq1",
+  "https://agensipekerjaanhatiwaja.com/about-us1": "/about-us1",
+  "https://agensipekerjaanhatiwaja.com/maid-biodata1": "/maid-biodata1"
+};
+const framePath = '/reference/infant-care/index.html';
+---
+
+<html>
+  <head>
+    <title>{head.title}</title>
+    {head.metas?.map((meta) => <meta {...meta} />)}
+    {head.links?.map((link) => <link {...link} />)}
+    <style>
+      html, body {
+        margin: 0;
+        height: 100%;
+      }
+
+      iframe {
+        width: 100%;
+        height: 100vh;
+        border: 0;
+        display: block;
+      }
+
+      .seo-headings {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    {headings && (
+      <main class="seo-headings" aria-label="Page summary">
+        <h1>{headings.h1}</h1>
+        <h2>{headings.h2}</h2>
+        <h3>{headings.h3}</h3>
+      </main>
+    )}
+    <iframe id="page-frame" src={framePath}></iframe>
+    <script is:inline>
+      const iframe = document.getElementById('page-frame');
+      const sourceUrlValue = "https://agensipekerjaanhatiwaja.com/infant-care";
+      const routeMapValue = {
+  "https://agensipekerjaanhatiwaja.com/": "/",
+  "https://agensipekerjaanhatiwaja.com/about-us": "/about-us",
+  "https://agensipekerjaanhatiwaja.com/services": "/services",
+  "https://agensipekerjaanhatiwaja.com/direct-hire-service": "/direct-hire-service",
+  "https://agensipekerjaanhatiwaja.com/full-employment-service": "/full-employment-service",
+  "https://agensipekerjaanhatiwaja.com/elderly-and-home-caregiver": "/elderly-and-home-caregiver",
+  "https://agensipekerjaanhatiwaja.com/infant-care": "/infant-care",
+  "https://agensipekerjaanhatiwaja.com/maid-biodata": "/maid-biodata",
+  "https://agensipekerjaanhatiwaja.com/indonesian-maid": "/indonesian-maid",
+  "https://agensipekerjaanhatiwaja.com/blog": "/blog",
+  "https://agensipekerjaanhatiwaja.com/contact-us": "/contact-us",
+  "https://agensipekerjaanhatiwaja.com/ipoh": "/ipoh",
+  "https://agensipekerjaanhatiwaja.com/cheras": "/cheras",
+  "https://agensipekerjaanhatiwaja.com/full-time-maid-agency-kl": "/full-time-maid-agency-kl",
+  "https://agensipekerjaanhatiwaja.com/full-time-maid-agency-selangor": "/full-time-maid-agency-selangor",
+  "https://agensipekerjaanhatiwaja.com/full-time-maid-agency-klang-selangor": "/full-time-maid-agency-klang-selangor",
+  "https://agensipekerjaanhatiwaja.com/full-time-maid-agency-pj-selangor": "/full-time-maid-agency-pj-selangor",
+  "https://agensipekerjaanhatiwaja.com/full-time-maid-agency-puchong-selangor": "/full-time-maid-agency-puchong-selangor",
+  "https://agensipekerjaanhatiwaja.com/faq": "/faq",
+  "https://agensipekerjaanhatiwaja.com/zh": "/zh",
+  "https://agensipekerjaanhatiwaja.com/guide": "/guide",
+  "https://agensipekerjaanhatiwaja.com/why-many-maids-struggle-with-elderly-care-how-the-best-maid-agency-for-elderly-care-can-make-a-difference": "/why-many-maids-struggle-with-elderly-care-how-the-best-maid-agency-for-elderly-care-can-make-a-difference",
+  "https://agensipekerjaanhatiwaja.com/how-to-find-a-trustworthy-maid-agency-for-reliable-full-time-maid-service-in-malaysia": "/how-to-find-a-trustworthy-maid-agency-for-reliable-full-time-maid-service-in-malaysia",
+  "https://agensipekerjaanhatiwaja.com/risks-of-hiring-illegal-helper-copy": "/risks-of-hiring-illegal-helper-copy",
+  "https://agensipekerjaanhatiwaja.com/how-to-choose-the-right-maid": "/how-to-choose-the-right-maid",
+  "https://agensipekerjaanhatiwaja.com/5-steps-to-begin-your-maid-first-day": "/5-steps-to-begin-your-maid-first-day",
+  "https://agensipekerjaanhatiwaja.com/how-to-apply-check-out-memo1": "/how-to-apply-check-out-memo1",
+  "https://agensipekerjaanhatiwaja.com/zh/about-us1": "/zh/about-us1",
+  "https://agensipekerjaanhatiwaja.com/zh/our-services": "/zh/our-services",
+  "https://agensipekerjaanhatiwaja.com/zh/maid-biodata1": "/zh/maid-biodata1",
+  "https://agensipekerjaanhatiwaja.com/zh/blog": "/zh/blog",
+  "https://agensipekerjaanhatiwaja.com/zh/contact-us1": "/zh/contact-us1",
+  "https://agensipekerjaanhatiwaja.com/zh/faq1": "/zh/faq1",
+  "https://agensipekerjaanhatiwaja.com/about-us1": "/about-us1",
+  "https://agensipekerjaanhatiwaja.com/maid-biodata1": "/maid-biodata1"
+};
+
+      const normalizeTarget = (href) => {
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return null;
+        try {
+          const resolvedUrl = new URL(href, sourceUrlValue);
+          const pathname = resolvedUrl.pathname.replace(/\/+$/, '') || '/';
+          return resolvedUrl.origin + pathname;
+        } catch {
+          return null;
+        }
+      };
+
+      const localRouteForHref = (href) => {
+        const normalizedTarget = normalizeTarget(href);
+        if (!normalizedTarget) return null;
+        return routeMapValue[normalizedTarget] || null;
+      };
+
+      const rewriteLinks = (root) => {
+        root.querySelectorAll?.('a[href]').forEach((link) => {
+          const localRoute = localRouteForHref(link.getAttribute('href'));
+          if (!localRoute) return;
+          link.setAttribute('href', localRoute);
+          link.setAttribute('target', '_top');
+        });
+      };
+
+      iframe?.addEventListener('load', () => {
+        const iframeWindow = iframe.contentWindow;
+        const iframeDocument = iframe.contentDocument;
+        if (!iframeWindow || !iframeDocument) return;
+        rewriteLinks(iframeDocument);
+        const observer = new iframeWindow.MutationObserver((mutations) => {
+          for (const mutation of mutations) {
+            mutation.addedNodes.forEach((node) => {
+              if (node.nodeType === iframeWindow.Node.ELEMENT_NODE) rewriteLinks(node);
+            });
+          }
+        });
+        if (iframeDocument.documentElement) observer.observe(iframeDocument.documentElement, { childList: true, subtree: true });
+        iframeDocument.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]');
+          if (!link) return;
+          const localRoute = localRouteForHref(link.getAttribute('href'));
+          if (!localRoute) return;
+          event.preventDefault();
+          window.location.assign(localRoute);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+[
+  {
+    "name": "live-desktop",
+    "metrics": {
+      "innerWidth": 1440,
+      "innerHeight": 1100,
+      "scrollWidth": 1440,
+      "scrollHeight": 6951,
+      "bodyTextStart": "HOME\nABOUT US\nSERVICES\nMAID BIODATA\nBLOG\nCONTACT US\nFAQ\nEN\n#Best Maid Agency in Malaysia\nQUALITY CARE BY TRAINED HELPERS\nIn 2009, Hatiwaja Employment Agency beg",
+      "brokenImages": [],
+      "visibleButtons": [
+        "Home",
+        "About us",
+        "Services",
+        "Direct Hire Service",
+        "Full Employment Service",
+        "Elderly and Home Caregiver",
+        "Infant Care",
+        "Maid Biodata",
+        "Indonesian Maid",
+        "Blog",
+        "Contact Us",
+        "Ipoh",
+        "Cheras",
+        "Kuala Lumpur",
+        "Selangor",
+        "Klang"
+      ]
+    },
+    "failed": [],
+    "external": [],
+    "consoleErrors": [],
+    "menuCheck": null
+  },
+  {
+    "name": "local-desktop",
+    "metrics": {
+      "innerWidth": 1440,
+      "innerHeight": 1100,
+      "scrollWidth": 1440,
+      "scrollHeight": 7027,
+      "bodyTextStart": "HOME\nABOUT US\nSERVICES\nMAID BIODATA\nBLOG\nCONTACT US\nFAQ\nEN\n#Best Maid Agency in Malaysia\nQUALITY CARE BY TRAINED HELPERS\nIn 2009, Hatiwaja Employment Agency beg",
+      "brokenImages": [],
+      "visibleButtons": [
+        "Home",
+        "About us",
+        "Services",
+        "Direct Hire Service",
+        "Full Employment Service",
+        "Elderly and Home Caregiver",
+        "Infant Care",
+        "Maid Biodata",
+        "Indonesian Maid",
+        "Blog",
+        "Contact Us",
+        "Ipoh",
+        "Cheras",
+        "Kuala Lumpur",
+        "Selangor",
+        "Klang"
+      ]
+    },
+    "failed": [],
+    "external": [
+      "https://core.service.elfsight.com/p/boot/?w=d2467ae7-d99f-46ba-9f02-357cf2c0fee0",
+      "https://universe-static.elfsightcdn.com/app-releases/google-reviews/stable/v3.41.0/2a9b09c942d98f255de1a425cfef8c02d8280bf8/widget/googleReviews.js"
+    ],
+    "consoleErrors": [],
+    "menuCheck": null
+  },
+  {
+    "name": "live-mobile",
+    "metrics": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 7275,
+      "bodyTextStart": "#Best Maid Agency in Malaysia\nQUALITY CARE BY TRAINED HELPERS\nIn 2009, Hatiwaja Employment Agency began assisting with helper matching and documentation for ove",
+      "brokenImages": [],
+      "visibleButtons": [
+        "Home",
+        "About us",
+        "Services",
+        "Direct Hire Service",
+        "Full Employment Service",
+        "Elderly and Home Caregiver",
+        "Infant Care",
+        "Maid Biodata",
+        "Indonesian Maid",
+        "Blog",
+        "Contact Us",
+        "Ipoh",
+        "Cheras",
+        "Kuala Lumpur",
+        "Selangor",
+        "Klang"
+      ]
+    },
+    "failed": [],
+    "external": [],
+    "consoleErrors": [],
+    "menuCheck": true
+  },
+  {
+    "name": "local-mobile",
+    "metrics": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 7294,
+      "bodyTextStart": "#Best Maid Agency in Malaysia\nQUALITY CARE BY TRAINED HELPERS\nIn 2009, Hatiwaja Employment Agency began assisting with helper matching and documentation for ove",
+      "brokenImages": [],
+      "visibleButtons": [
+        "Home",
+        "About us",
+        "Services",
+        "Direct Hire Service",
+        "Full Employment Service",
+        "Elderly and Home Caregiver",
+        "Infant Care",
+        "Maid Biodata",
+        "Indonesian Maid",
+        "Blog",
+        "Contact Us",
+        "Ipoh",
+        "Cheras",
+        "Kuala Lumpur",
+        "Selangor",
+        "Klang"
+      ]
+    },
+    "failed": [],
+    "external": [
+      "https://core.service.elfsight.com/p/boot/?w=d2467ae7-d99f-46ba-9f02-357cf2c0fee0",
+      "https://universe-static.elfsightcdn.com/app-releases/google-reviews/stable/v3.41.0/2a9b09c942d98f255de1a425cfef8c02d8280bf8/widget/googleReviews.js",
+      "https://fonts.googleapis.com/css?family=Montserrat:400,b,i",
+      "https://service-reviews-ultimate.elfsight.com/data/sources?uris%5B%5D=ChIJJWjGOvLsyjERBaQixSLgpfM",
+      "https://service-reviews-ultimate.elfsight.com/data/reviews?uris%5B%5D=ChIJJWjGOvLsyjERBaQixSLgpfM&filter_content=text_required&min_rating=5&page_length=100&order=date",
+      "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2",
+      "https://static.elfsight.com/icons/app-all-in-one-reviews-logos-google-logo-multicolor.svg",
+      "https://static.elfsight.com/icons/app-all-in-one-reviews-icons-google-multicolor-stroke.svg"
+    ],
+    "consoleErrors": [],
+    "menuCheck": false
+  }
+]
