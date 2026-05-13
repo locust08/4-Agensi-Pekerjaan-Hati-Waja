@@ -17,6 +17,7 @@ export function getStaticPaths() {
     '/full-time-maid-agency-selangor',
     '/full-time-maid-agency-puchong-selangor',
     '/how-to-find-a-trustworthy-maid-agency-for-reliable-full-time-maid-service-in-malaysia',
+    '/how-to-choose-a-maid-agency-malaysia',
     '/maid-biodata',
     '/ipoh',
     '/elderly-and-home-caregiver',
@@ -105,6 +106,7 @@ const routeMapJson = JSON.stringify(routeMap, null, 2);
       </main>
     )}
     <iframe id="page-frame" src={framePath}></iframe>
+    <script is:inline src="/assets/mobile-menu-fallback.js"></script>
     <script is:inline define:vars={{ sourceUrl, routeMapJson }}>
       const iframe = document.getElementById('page-frame');
       const routeMapValue = JSON.parse(routeMapJson);
@@ -140,6 +142,7 @@ const routeMapJson = JSON.stringify(routeMap, null, 2);
         const iframeDocument = iframe.contentDocument;
         if (!iframeWindow || !iframeDocument) return;
         rewriteLinks(iframeDocument);
+        window.setupCodexMobileMenuFallback?.(iframeWindow, iframeDocument);
         const observer = new iframeWindow.MutationObserver((mutations) => {
           for (const mutation of mutations) {
             mutation.addedNodes.forEach((node) => {
@@ -157,6 +160,9 @@ const routeMapJson = JSON.stringify(routeMap, null, 2);
           window.location.assign(localRoute);
         });
       });
+      if (iframe?.contentDocument?.readyState && iframe.contentDocument.readyState !== 'loading') {
+        iframe.dispatchEvent(new Event('load'));
+      }
     </script>
   </body>
 </html>

@@ -87,6 +87,7 @@ const framePath = '/reference/why-many-maids-struggle-with-elderly-care-how-the-
       </main>
     )}
     <iframe id="page-frame" src={framePath}></iframe>
+    <script is:inline src="/assets/mobile-menu-fallback.js"></script>
     <script is:inline>
       const iframe = document.getElementById('page-frame');
       const sourceUrlValue = "https://agensipekerjaanhatiwaja.com/why-many-maids-struggle-with-elderly-care-how-the-best-maid-agency-for-elderly-care-can-make-a-difference";
@@ -159,6 +160,7 @@ const framePath = '/reference/why-many-maids-struggle-with-elderly-care-how-the-
         const iframeDocument = iframe.contentDocument;
         if (!iframeWindow || !iframeDocument) return;
         rewriteLinks(iframeDocument);
+        window.setupCodexMobileMenuFallback?.(iframeWindow, iframeDocument);
         const observer = new iframeWindow.MutationObserver((mutations) => {
           for (const mutation of mutations) {
             mutation.addedNodes.forEach((node) => {
@@ -176,6 +178,9 @@ const framePath = '/reference/why-many-maids-struggle-with-elderly-care-how-the-
           window.location.assign(localRoute);
         });
       });
+      if (iframe?.contentDocument?.readyState && iframe.contentDocument.readyState !== 'loading') {
+        iframe.dispatchEvent(new Event('load'));
+      }
     </script>
   </body>
 </html>

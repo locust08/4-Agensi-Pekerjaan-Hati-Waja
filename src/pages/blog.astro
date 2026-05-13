@@ -31,10 +31,15 @@ const routeMap = {
   "https://agensipekerjaanhatiwaja.com/guide": "/guide",
   "https://agensipekerjaanhatiwaja.com/why-many-maids-struggle-with-elderly-care-how-the-best-maid-agency-for-elderly-care-can-make-a-difference": "/why-many-maids-struggle-with-elderly-care-how-the-best-maid-agency-for-elderly-care-can-make-a-difference",
   "https://agensipekerjaanhatiwaja.com/how-to-find-a-trustworthy-maid-agency-for-reliable-full-time-maid-service-in-malaysia": "/how-to-find-a-trustworthy-maid-agency-for-reliable-full-time-maid-service-in-malaysia",
+  "https://agensipekerjaanhatiwaja.com/how-to-choose-a-maid-agency-malaysia": "/how-to-choose-a-maid-agency-malaysia",
   "https://agensipekerjaanhatiwaja.com/risks-of-hiring-illegal-helper-copy": "/risks-of-hiring-illegal-helper-copy",
   "https://agensipekerjaanhatiwaja.com/how-to-choose-the-right-maid": "/how-to-choose-the-right-maid",
   "https://agensipekerjaanhatiwaja.com/5-steps-to-begin-your-maid-first-day": "/5-steps-to-begin-your-maid-first-day",
   "https://agensipekerjaanhatiwaja.com/how-to-apply-check-out-memo1": "/how-to-apply-check-out-memo1",
+  "https://agensipekerjaanhatiwaja.com/what-to-do-when-maid-runaway": "/what-to-do-when-maid-runaway",
+  "https://agensipekerjaanhatiwaja.com/what-to-do-when-your-maid-run-away": "/what-to-do-when-your-maid-run-away",
+  "https://agensipekerjaanhatiwaja.com/how-to-manage-domestic-maid": "/how-to-manage-domestic-maid",
+  "https://agensipekerjaanhatiwaja.com/tips-to-find-the-right-maid-agency": "/tips-to-find-the-right-maid-agency",
   "https://agensipekerjaanhatiwaja.com/zh/about-us1": "/zh/about-us1",
   "https://agensipekerjaanhatiwaja.com/zh/our-services": "/zh/our-services",
   "https://agensipekerjaanhatiwaja.com/zh/maid-biodata1": "/zh/maid-biodata1",
@@ -87,6 +92,7 @@ const framePath = '/reference/blog/index.html';
       </main>
     )}
     <iframe id="page-frame" src={framePath}></iframe>
+    <script is:inline src="/assets/mobile-menu-fallback.js"></script>
     <script is:inline>
       const iframe = document.getElementById('page-frame');
       const sourceUrlValue = "https://agensipekerjaanhatiwaja.com/blog";
@@ -114,10 +120,15 @@ const framePath = '/reference/blog/index.html';
   "https://agensipekerjaanhatiwaja.com/guide": "/guide",
   "https://agensipekerjaanhatiwaja.com/why-many-maids-struggle-with-elderly-care-how-the-best-maid-agency-for-elderly-care-can-make-a-difference": "/why-many-maids-struggle-with-elderly-care-how-the-best-maid-agency-for-elderly-care-can-make-a-difference",
   "https://agensipekerjaanhatiwaja.com/how-to-find-a-trustworthy-maid-agency-for-reliable-full-time-maid-service-in-malaysia": "/how-to-find-a-trustworthy-maid-agency-for-reliable-full-time-maid-service-in-malaysia",
+  "https://agensipekerjaanhatiwaja.com/how-to-choose-a-maid-agency-malaysia": "/how-to-choose-a-maid-agency-malaysia",
   "https://agensipekerjaanhatiwaja.com/risks-of-hiring-illegal-helper-copy": "/risks-of-hiring-illegal-helper-copy",
   "https://agensipekerjaanhatiwaja.com/how-to-choose-the-right-maid": "/how-to-choose-the-right-maid",
   "https://agensipekerjaanhatiwaja.com/5-steps-to-begin-your-maid-first-day": "/5-steps-to-begin-your-maid-first-day",
   "https://agensipekerjaanhatiwaja.com/how-to-apply-check-out-memo1": "/how-to-apply-check-out-memo1",
+  "https://agensipekerjaanhatiwaja.com/what-to-do-when-maid-runaway": "/what-to-do-when-maid-runaway",
+  "https://agensipekerjaanhatiwaja.com/what-to-do-when-your-maid-run-away": "/what-to-do-when-your-maid-run-away",
+  "https://agensipekerjaanhatiwaja.com/how-to-manage-domestic-maid": "/how-to-manage-domestic-maid",
+  "https://agensipekerjaanhatiwaja.com/tips-to-find-the-right-maid-agency": "/tips-to-find-the-right-maid-agency",
   "https://agensipekerjaanhatiwaja.com/zh/about-us1": "/zh/about-us1",
   "https://agensipekerjaanhatiwaja.com/zh/our-services": "/zh/our-services",
   "https://agensipekerjaanhatiwaja.com/zh/maid-biodata1": "/zh/maid-biodata1",
@@ -154,11 +165,176 @@ const framePath = '/reference/blog/index.html';
         });
       };
 
+      const addGeneratedBlogCard = (iframeDocument) => {
+        const blogList = iframeDocument.querySelector('.block-blog-list__list');
+        if (!blogList || blogList.dataset.codexGeneratedPostAdded) return;
+        blogList.dataset.codexGeneratedPostAdded = 'true';
+
+        const post = {
+          title: 'How to Choose a Maid Agency in Malaysia Without Worry',
+          description: 'Simple checks for legal hiring, clear pricing, and long-term maid support.',
+          date: '13/5/2026',
+          readTime: '5 min read',
+          href: '/how-to-choose-a-maid-agency-malaysia',
+          image: '/assets/maid-agency-guide-malaysia.png',
+        };
+
+        const escapeHtml = (value) => value
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;');
+
+        const wrapper = iframeDocument.createElement('div');
+        wrapper.innerHTML = `
+          <div data-v-b99b1992="" data-v-4b932081="" class="block-blog-list-item codex-generated-blog-card" data-animation-role="block-element" data-qa="blog-list-item" style="--525116cd: 24px;">
+            <a data-v-b99b1992="" href="${post.href}" class="block-blog-list-item__cover-image-container" data-qa="blog-list-item-image" target="_top">
+              <div data-v-b99b1992="" class="block-blog-list-item__cover-image-wrapper">
+                <img data-v-b99b1992="" class="block-blog-list-item__cover-image" alt="Domestic helper supporting a Malaysian family at home" src="${post.image}" srcset="${post.image} 1024w" sizes="(min-width: 920px) 380px, calc(100vw - 32px)">
+              </div>
+            </a>
+            <p data-v-aefb04f0="" data-v-b99b1992="" class="categories font-secondary"><span data-v-aefb04f0="" class="categories__item">EMPLOYER GUIDE</span></p>
+            <a data-v-b99b1992="" class="block-blog-list-item__content" href="${post.href}" data-qa="block-blog-list-item-content" target="_top">
+              <h3 data-v-b99b1992="" class="font-primary block-blog-list-item__title">${escapeHtml(post.title)}</h3>
+              <p data-v-b99b1992="" class="block-blog-list-item__description font-secondary">${escapeHtml(post.description)}</p>
+              <div data-v-7cffc70b="" data-v-b99b1992="" class="blog-list-item-meta">
+                <div data-v-7cffc70b="" class="font-secondary">
+                  <p data-v-7cffc70b="" class="blog-list-item-meta__author-name" data-qa="blog-author"></p>
+                  <p data-v-7cffc70b="" class="blog-list-item-meta__subtitle">
+                    <span data-v-7cffc70b="" data-qa="blog-list-item-date">${post.date}</span><span data-v-7cffc70b="">${post.readTime}</span>
+                  </p>
+                </div>
+              </div>
+            </a>
+          </div>`;
+
+        blogList.prepend(wrapper.firstElementChild);
+        const style = iframeDocument.createElement('style');
+        style.textContent = `
+          .codex-generated-blog-card .block-blog-list-item__cover-image-wrapper {
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f4efff;
+          }
+
+          .codex-generated-blog-card .block-blog-list-item__cover-image {
+            object-fit: cover;
+          }
+        `;
+        iframeDocument.head.appendChild(style);
+      };
+
+      const setupBlogPaginationFallback = (iframeWindow, iframeDocument) => {
+        const blogList = iframeDocument.querySelector('.block-blog-list__list');
+        const pagination = iframeDocument.querySelector('.block-blog-list__pagination');
+        if (!blogList || !pagination || pagination.dataset.codexPaginationReady) return;
+        pagination.dataset.codexPaginationReady = 'true';
+
+        const pageOneHtml = blogList.innerHTML;
+        const pageTwoPosts = [
+          {
+            title: 'What to Do When Your Maid Run Away?',
+            description: 'While we are unable to control the act of helper run away, it is always good to prepared and have the knowledge on what to do and how to minimize the associated costs.',
+            date: '7/8/2022',
+            readTime: '2 min read',
+            href: '/what-to-do-when-maid-runaway',
+            image: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=615,fit=crop/mjEkzqBG8vs1x9Rr/untitled-design-3-YlekygBP69ip5wRo.png',
+          },
+          {
+            title: 'How to Manage Domestic Maid',
+            description: 'Here are the keys to build a great relationship.',
+            date: '7/1/2022',
+            readTime: '2 min read',
+            href: '/how-to-manage-domestic-maid',
+            image: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=615,fit=crop/mjEkzqBG8vs1x9Rr/untitled-design-1-m2W546RE0osqE801.png',
+          },
+          {
+            title: 'Tips to Find the Right Maid Agency',
+            description: 'Finding the right maid for your family can change your life - and the right maid agency can make it better!',
+            date: '6/30/2022',
+            readTime: '2 min read',
+            href: '/tips-to-find-the-right-maid-agency',
+            image: 'https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=615,fit=crop/mjEkzqBG8vs1x9Rr/tips-to-find-the-right-maid-agency-A0x2VK5b4aSkkQDM.png',
+          },
+        ];
+
+        const escapeHtml = (value) => value
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;');
+
+        const postHtml = (post) => `
+          <div data-v-b99b1992="" data-v-4b932081="" class="block-blog-list-item" data-animation-role="block-element" data-qa="blog-list-item" style="--525116cd: 24px;">
+            <a data-v-b99b1992="" href="${post.href}" class="block-blog-list-item__cover-image-container" data-qa="blog-list-item-image" target="_top">
+              <div data-v-b99b1992="" class="block-blog-list-item__cover-image-wrapper">
+                <img data-v-b99b1992="" class="block-blog-list-item__cover-image" alt="" src="${post.image}" srcset="${post.image} 328w, ${post.image} 656w, ${post.image} 861w, ${post.image} 984w, ${post.image} 1800w" sizes="(min-width: 920px) 1800px, calc((100vw - 0px - 20px) / 1)">
+              </div>
+            </a>
+            <p data-v-aefb04f0="" data-v-b99b1992="" class="categories font-secondary"><span data-v-aefb04f0="" class="categories__item">EMPLOYER GUIDE</span></p>
+            <a data-v-b99b1992="" class="block-blog-list-item__content" href="${post.href}" data-qa="block-blog-list-item-content" target="_top">
+              <h3 data-v-b99b1992="" class="font-primary block-blog-list-item__title">${escapeHtml(post.title)}</h3>
+              <p data-v-b99b1992="" class="block-blog-list-item__description font-secondary">${escapeHtml(post.description)}</p>
+              <div data-v-7cffc70b="" data-v-b99b1992="" class="blog-list-item-meta">
+                <div data-v-7cffc70b="" class="font-secondary">
+                  <p data-v-7cffc70b="" class="blog-list-item-meta__author-name" data-qa="blog-author"></p>
+                  <p data-v-7cffc70b="" class="blog-list-item-meta__subtitle">
+                    <span data-v-7cffc70b="" data-qa="blog-list-item-date">${post.date}</span><span data-v-7cffc70b="">${post.readTime}</span>
+                  </p>
+                </div>
+              </div>
+            </a>
+          </div>`;
+
+        const setCurrent = (pageNumber) => {
+          pagination.querySelectorAll('.pagination__trigger').forEach((button) => {
+            const isCurrent = button.textContent.trim() === String(pageNumber);
+            button.classList.toggle('pagination__trigger--current', isCurrent);
+            if (isCurrent) {
+              button.setAttribute('aria-current', 'page');
+              button.setAttribute('disabled', '');
+            } else {
+              button.removeAttribute('aria-current');
+              button.removeAttribute('disabled');
+            }
+          });
+          const previous = pagination.querySelector('[data-testid="button-previous"]');
+          const next = pagination.querySelector('[data-testid="button-next"]');
+          if (previous) previous.toggleAttribute('disabled', pageNumber === 1);
+          if (next) next.toggleAttribute('disabled', pageNumber === 2);
+        };
+
+        const renderPage = (pageNumber) => {
+          blogList.innerHTML = pageNumber === 1 ? pageOneHtml : pageTwoPosts.map(postHtml).join('');
+          if (pageNumber === 1) {
+            blogList.dataset.codexGeneratedPostAdded = '';
+            addGeneratedBlogCard(iframeDocument);
+          }
+          rewriteLinks(blogList);
+          setCurrent(pageNumber);
+          iframeWindow.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        pagination.addEventListener('click', (event) => {
+          const button = event.target.closest?.('button');
+          if (!button) return;
+          const label = button.getAttribute('aria-label') || '';
+          if (!/page|Previous|Next/i.test(label)) return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          if (label.includes('page 1') || label.includes('Previous')) renderPage(1);
+          if (label.includes('page 2') || label.includes('Next')) renderPage(2);
+        }, true);
+      };
+
       iframe?.addEventListener('load', () => {
         const iframeWindow = iframe.contentWindow;
         const iframeDocument = iframe.contentDocument;
         if (!iframeWindow || !iframeDocument) return;
         rewriteLinks(iframeDocument);
+        window.setupCodexMobileMenuFallback?.(iframeWindow, iframeDocument);
+        addGeneratedBlogCard(iframeDocument);
+        setupBlogPaginationFallback(iframeWindow, iframeDocument);
         const observer = new iframeWindow.MutationObserver((mutations) => {
           for (const mutation of mutations) {
             mutation.addedNodes.forEach((node) => {
@@ -176,6 +352,9 @@ const framePath = '/reference/blog/index.html';
           window.location.assign(localRoute);
         });
       });
+      if (iframe?.contentDocument?.readyState && iframe.contentDocument.readyState !== 'loading') {
+        iframe.dispatchEvent(new Event('load'));
+      }
     </script>
   </body>
 </html>

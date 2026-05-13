@@ -89,6 +89,10 @@ export const seoByPath = {
     title: 'Trustworthy Maid Agency Malaysia Guide | Hatiwaja',
     description: 'Learn how to spot a trustworthy maid agency in Malaysia and choose reliable full-time maid service for your home and family.',
   },
+  '/how-to-choose-a-maid-agency-malaysia': {
+    title: 'How to Choose a Maid Agency Malaysia | Hatiwaja',
+    description: 'Simple Hatiwaja guide for choosing a licensed maid agency in Malaysia with legal hiring, clear pricing and after-placement support.',
+  },
   '/why-many-maids-struggle-with-elderly-care-how-the-best-maid-agency-for-elderly-care-can-make-a-difference': {
     title: 'Elderly Care Maid Agency Guide | Hatiwaja',
     description: 'Understand why elderly care can be challenging for helpers and how trained caregiver matching helps families support seniors.',
@@ -287,6 +291,21 @@ const addHeadingStyles = (html) => {
   return html.replace('</head>', `<style>${css}</style></head>`);
 };
 
+const addMobileMenuFallback = (html) => {
+  if (/mobile-menu-fallback\.js/i.test(html)) return html;
+
+  const script = `<script src="/assets/mobile-menu-fallback.js"></script><script>
+(() => {
+  const setup = () => window.setupCodexMobileMenuFallback?.(window, document);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup, { once: true });
+  else setup();
+})();
+</script>`;
+
+  if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, `${script}</body>`);
+  return `${html}${script}`;
+};
+
 export const applySeoToHtml = (html, pagePath) => {
   const seo = seoByPath[pagePath];
   if (!seo) return html;
@@ -310,6 +329,7 @@ export const applySeoToHtml = (html, pagePath) => {
   nextHtml = replaceOrInsert(nextHtml, /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${description}">`);
   nextHtml = replaceOrInsert(nextHtml, /<meta\s+name="twitter:card"\s+content="[^"]*"\s*\/?>/i, '<meta name="twitter:card" content="summary_large_image">');
   nextHtml = addHeadingStyles(nextHtml);
+  nextHtml = addMobileMenuFallback(nextHtml);
   if (headingHtml && !/<main class="seo-headings"/i.test(nextHtml)) {
     nextHtml = nextHtml.replace(/<body([^>]*)>/i, `<body$1>${headingHtml}`);
   }
